@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexandr Morgan — Business Strategy Coach</title>
+<meta name="description" content="Stop leaving money on the table. Alexandr Morgan helps founders find and fix the one thing holding their revenue back — in 90 days.">
+<meta property="og:title" content="Alexandr Morgan — Business Strategy Coach">
+<meta property="og:description" content="87% of clients hit their 90-day revenue goal. Book a free strategy call.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:    #060606;
+  --bg2:   #141414;
+  --bg3:   #1c1c1c;
+  --bg4:   #242424;
+  --border: rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.14);
+  --text:  #ede9e3;
+  --muted: #79776f;
+  --faint: #383532;
+  --accent:#c9a96e;
+  --accent2:#e2c08a;
+  --serif: 'Playfair Display',Georgia,serif;
+  --sans:  'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s ease}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 56px;
+  border-bottom:1px solid var(--border);
+  background:rgba(6,6,6,.92);
+  backdrop-filter:blur(18px);
+}
+.logo{font-family:var(--serif);font-size:19px;color:var(--text);text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.07em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;padding:10px 24px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;transition:all .2s;cursor:pointer;background:none;font-family:var(--sans)}
+.nav-cta:hover{background:var(--accent);color:var(--bg)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;padding:130px 56px 90px;gap:80px;
+  position:relative;overflow:hidden;
+}
+.hero-glow{position:absolute;top:-150px;right:-100px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.055) 0%,transparent 66%);pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+.eyebrow::before{content:'';width:36px;height:1px;background:var(--accent)}
+.hero h1{font-family:var(--serif);font-size:clamp(42px,5vw,68px);font-weight:700;line-height:1.08;letter-spacing:-.015em;margin-bottom:28px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:17px;color:var(--muted);line-height:1.85;max-width:460px;margin-bottom:44px}
+.hero-sub strong{color:var(--text);font-weight:400}
+.hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-bottom:22px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--bg);font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:16px 34px;transition:all .22s;cursor:pointer;border:none}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-ghost{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:.04em;border-bottom:1px solid var(--border2);padding-bottom:2px;transition:color .2s}
+.btn-ghost:hover{color:var(--text)}
+
+.hero-proof-mini{display:flex;align-items:center;gap:12px;margin-bottom:52px}
+.proof-avatars{display:flex}
+.proof-avatars span{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--accent);margin-left:-8px;font-family:var(--serif)}
+.proof-avatars span:first-child{margin-left:0}
+.proof-text{font-size:12px;color:var(--muted)}
+.proof-text strong{color:var(--text);font-weight:400}
+.hero-stats{padding-top:36px;border-top:1px solid var(--border);display:flex;gap:44px}
+.stat-num{font-family:var(--serif);font-size:36px;font-weight:700;color:var(--accent);line-height:1}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.stat-source{font-size:10px;color:var(--faint);margin-top:2px}
+
+/* HERO GRAPHIC */
+.hero-graphic{position:relative;display:flex;align-items:center;justify-content:center;height:520px}
+.hero-graphic svg{width:100%;height:100%}
+
+/* SECTIONS */
+section{padding:108px 56px}
+.section-label{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--accent)}
+h2{font-family:var(--serif);font-size:clamp(34px,3.5vw,50px);font-weight:700;line-height:1.12;margin-bottom:20px}
+h2 em{font-style:italic;color:var(--accent)}
+
+/* PROBLEM */
+.problem{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.problem-inner{max-width:960px;margin:0 auto}
+.problem-lead{font-size:19px;color:var(--muted);line-height:1.85;max-width:640px;margin-bottom:16px}
+.problem-bridge{font-size:15px;color:var(--accent);letter-spacing:.02em;margin-bottom:52px;font-style:italic}
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.p-card{background:var(--bg2);padding:36px 28px;transition:background .2s;cursor:default}
+.p-card:hover{background:var(--bg3)}
+.p-num{font-family:var(--serif);font-size:11px;color:var(--faint);letter-spacing:.1em;margin-bottom:20px}
+.p-card h3{font-family:var(--serif);font-size:17px;margin-bottom:12px;line-height:1.3}
+.p-card p{font-size:13.5px;color:var(--muted);line-height:1.75}
+.problem-after{margin-top:1px;background:var(--bg3);border:1px solid var(--border);padding:28px 36px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.problem-after p{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--text);line-height:1.6;max-width:600px}
+
+/* ABOUT */
+.about{background:var(--bg);border-bottom:1px solid var(--border)}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+.about-photos{display:flex;flex-direction:column}
+.about-img-main{position:relative}
+.about-img{width:100%;height:700px;overflow:hidden;border:1px solid var(--border2)}
+.about-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:grayscale(10%) contrast(1.05)}
+.bracket-tl{position:absolute;top:-14px;left:-14px;width:48px;height:48px;border-top:1px solid var(--accent);border-left:1px solid var(--accent);opacity:.6}
+.bracket-br-deco{position:absolute;bottom:-14px;right:-14px;width:48px;height:48px;border-bottom:1px solid var(--accent);border-right:1px solid var(--accent);opacity:.6}
+.about-text .intro{font-size:18px;line-height:1.85;margin-bottom:24px}
+.about-text p{font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:18px}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--border2);color:var(--muted);transition:all .2s;cursor:default}
+.tag:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PROCESS */
+.process{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.process-grid{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+.process-lead{font-size:17px;color:var(--muted);line-height:1.85;margin-bottom:44px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:30px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-n{font-family:var(--serif);font-size:12px;color:var(--accent);letter-spacing:.12em;padding-top:3px}
+.step h3{font-size:15px;font-weight:500;margin-bottom:8px}
+.step p{font-size:14px;color:var(--muted);line-height:1.75}
+.process-card{position:sticky;top:120px;border:1px solid var(--border2);background:var(--bg);overflow:hidden}
+.pc-head{padding:28px 32px;border-bottom:1px solid var(--border)}
+.pc-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.pc-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border)}
+.pc-row:last-child{border-bottom:none}
+.pc-k{font-size:13px;color:var(--muted)}
+.pc-v{font-size:13px;font-weight:500}
+.pc-alert{padding:18px 32px;background:var(--bg3);display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.pc-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.pc-alert-text{font-size:12px;color:var(--muted)}.pc-alert-text strong{color:var(--text);font-weight:400}
+.pc-cta{padding:24px 32px}
+.pc-cta button{display:block;width:100%;text-align:center;background:var(--accent);color:var(--bg);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:15px;transition:background .2s;cursor:pointer;border:none;font-family:var(--sans)}
+.pc-cta button:hover{background:var(--accent2)}
+
+/* BEFORE / AFTER */
+.ba{background:var(--bg);border-bottom:1px solid var(--border)}
+.ba-inner{max-width:900px;margin:0 auto}
+.ba-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:0;border:1px solid var(--border2)}
+.ba-col{padding:44px 40px}
+.ba-col.before{background:var(--bg2)}
+.ba-col.after{background:var(--bg3)}
+.ba-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px;font-weight:500}
+.ba-col.before .ba-label{color:var(--muted)}
+.ba-col.after .ba-label{color:var(--accent)}
+.ba-item{display:flex;gap:12px;margin-bottom:14px;font-size:14px;line-height:1.65}
+.ba-item:last-child{margin-bottom:0}
+.ba-icon-b{color:var(--faint);flex-shrink:0;margin-top:2px}
+.ba-icon-a{color:var(--accent);flex-shrink:0;margin-top:2px}
+.ba-divider{width:1px;background:var(--border2);display:flex;align-items:center;justify-content:center}
+.ba-arrow{font-family:var(--serif);font-size:22px;color:var(--accent);padding:20px 20px;writing-mode:vertical-rl}
+
+/* PULLQUOTE */
+.pullquote{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 56px;text-align:center}
+.pq-text{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.2vw,42px);line-height:1.4;color:var(--text);max-width:820px;margin:0 auto 28px}
+.pq-text em{color:var(--accent)}
+.pq-attr{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* TESTIMONIALS */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.t-card{background:var(--bg2);padding:40px 32px;transition:background .2s}
+.t-card:hover{background:var(--bg3)}
+.t-stars{color:var(--accent);font-size:13px;letter-spacing:3px;margin-bottom:22px}
+.t-quote{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.75;margin-bottom:28px}
+.t-name{font-size:14px;font-weight:500;margin-bottom:2px}
+.t-role{font-size:12px;color:var(--muted)}
+.t-strip{margin-top:1px;background:var(--bg3);border:1px solid var(--border);padding:32px 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.t-strip p{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--text);line-height:1.5}
+.t-strip p strong{color:var(--accent);font-style:normal}
+
+/* PRICING */
+.pricing{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pricing-intro{font-size:17px;color:var(--muted);line-height:1.85;max-width:540px;margin-bottom:52px}
+.price-roi{font-size:14px;color:var(--muted);background:var(--bg);border:1px solid var(--border2);padding:16px 24px;margin-bottom:40px;max-width:640px;line-height:1.7}
+.price-roi strong{color:var(--text);font-weight:400}
+.price-starter{border:1px solid var(--border2);padding:44px;margin-bottom:1px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:center;background:var(--bg)}
+.price-starter-name{font-family:var(--serif);font-size:20px;margin-bottom:8px}
+.price-starter-sub{font-size:13px;color:var(--muted);line-height:1.6}
+.price-amount-sm{font-family:var(--serif);font-size:44px;font-weight:700;color:var(--accent);line-height:1;margin-bottom:4px}
+.price-period{font-size:12px;color:var(--muted)}
+.price-feats-sm{display:flex;flex-direction:column;gap:10px}
+.pfi{display:flex;gap:10px;font-size:13px;color:var(--muted)}
+.pfi::before{content:'✦';color:var(--accent);flex-shrink:0;font-size:10px;margin-top:4px}
+.price-featured{border:1px solid var(--accent);padding:52px;background:var(--bg3);position:relative;overflow:hidden}
+.price-featured::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.pf-badge{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;background:var(--accent);color:var(--bg);margin-bottom:28px}
+.pf-inner{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.price-amount-lg{font-family:var(--serif);font-size:64px;font-weight:700;color:var(--accent);line-height:1;margin:12px 0 6px}
+.pf-feats{display:flex;flex-direction:column;gap:12px;margin:28px 0 36px}
+.pf-roi{font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px;line-height:1.7}
+.pf-right{padding-top:8px}
+.pf-right h3{font-family:var(--serif);font-size:20px;margin-bottom:16px;line-height:1.4}
+.pf-right p{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:24px}
+.pf-guarantee{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;letter-spacing:.04em}
+
+/* FAQ */
+.faq{background:var(--bg);border-top:1px solid var(--border)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+.faq-lead{font-size:17px;color:var(--muted);line-height:1.85;margin-top:16px}
+.faq-list{display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;cursor:pointer;font-size:15px;color:var(--text);background:none;border:none;width:100%;text-align:left;font-family:var(--sans);font-weight:300;transition:color .2s}
+.faq-q:hover{color:var(--accent)}
+.faq-icon{font-size:22px;color:var(--accent);flex-shrink:0;line-height:1;transition:transform .25s}
+.faq-a{font-size:14px;color:var(--muted);line-height:1.85;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding-bottom:0}
+.faq-item.open .faq-a{max-height:240px;padding-bottom:24px}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+/* CTA FINAL */
+.cta-final{text-align:center;padding:130px 56px;border-top:1px solid var(--border);position:relative;overflow:hidden;background:var(--bg2)}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.05) 0%,transparent 62%);pointer-events:none}
+.cta-eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+.cta-eyebrow::before,.cta-eyebrow::after{content:'';width:24px;height:1px;background:var(--accent)}
+.cta-final h2{font-size:clamp(36px,4.2vw,56px);max-width:660px;margin:0 auto 24px;position:relative}
+.cta-final .sub{font-size:17px;color:var(--muted);max-width:520px;margin:0 auto 44px;line-height:1.85;position:relative}
+.cta-call-value{max-width:480px;margin:0 auto 44px;border:1px solid var(--border2);padding:24px 32px;background:var(--bg3);text-align:left;position:relative}
+.ccv-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.ccv-item{display:flex;gap:10px;font-size:14px;color:var(--muted);margin-bottom:8px;line-height:1.6}
+.ccv-item:last-child{margin-bottom:0}
+.ccv-item::before{content:'✦';color:var(--accent);flex-shrink:0;font-size:10px;margin-top:4px}
+.cta-guarantee{font-size:12px;color:var(--muted);letter-spacing:.05em;margin-top:22px;position:relative}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:30px 56px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--accent)}
+
+/* ── MODAL FORM ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--bg2);border:1px solid var(--border2);
+  width:100%;max-width:520px;position:relative;
+  animation:modalIn .3s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.modal-top{padding:36px 40px 28px;border-bottom:1px solid var(--border)}
+.modal-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.modal-title{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.modal-sub{font-size:13px;color:var(--muted);line-height:1.6}
+.modal-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1;transition:color .2s;padding:4px}
+.modal-close:hover{color:var(--text)}
+.modal-body{padding:32px 40px 36px}
+.form-row{margin-bottom:20px}
+.form-label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.form-input{
+  width:100%;background:var(--bg3);border:1px solid var(--border2);
+  color:var(--text);font-family:var(--sans);font-size:14px;font-weight:300;
+  padding:13px 16px;outline:none;transition:border-color .2s;
+  -webkit-appearance:none;border-radius:0;
+}
+.form-input:focus{border-color:var(--accent)}
+.form-input::placeholder{color:var(--faint)}
+textarea.form-input{resize:vertical;min-height:90px;max-height:180px}
+.form-submit{
+  width:100%;background:var(--accent);color:var(--bg);
+  font-family:var(--sans);font-size:13px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:16px;border:none;cursor:pointer;transition:background .2s;
+  margin-top:4px;
+}
+.form-submit:hover{background:var(--accent2)}
+.form-note{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.6}
+.form-success{display:none;text-align:center;padding:20px 0}
+.form-success .check{font-size:36px;margin-bottom:16px;color:var(--accent)}
+.form-success h3{font-family:var(--serif);font-size:22px;margin-bottom:10px}
+.form-success p{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* HERO LOAD ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.eyebrow{animation:fadeUp .6s ease both}
+.hero h1{animation:fadeUp .7s .1s ease both}
+.hero-sub{animation:fadeUp .7s .2s ease both}
+.hero-actions{animation:fadeUp .7s .28s ease both}
+.hero-proof-mini{animation:fadeUp .7s .36s ease both}
+.hero-stats{animation:fadeUp .7s .44s ease both}
+.hero-graphic{animation:fadeUp .9s .15s ease both}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:100px 24px 64px;gap:56px}
+  section{padding:72px 24px}
+  .p-grid{grid-template-columns:1fr 1fr}
+  .t-grid{grid-template-columns:1fr}
+  .process-grid,.about-inner,.faq-grid,.pf-inner{grid-template-columns:1fr;gap:48px}
+  .process-card{position:static}
+  .ba-grid{grid-template-columns:1fr}
+  .ba-divider{display:none}
+  .price-starter{grid-template-columns:1fr;gap:28px}
+  .t-strip{flex-direction:column;align-items:flex-start}
+  footer{flex-direction:column;gap:12px;text-align:center}
+  .modal{max-width:100%}
+  .modal-top,.modal-body{padding-left:24px;padding-right:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- MODAL FORM -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-top">
+      <div class="modal-label">Free Strategy Call</div>
+      <div class="modal-title" id="modal-title">Book your 30-minute<br>strategy session</div>
+      <div class="modal-sub">You'll leave with a clear name for your biggest bottleneck — and one action to take this week. No pitch.</div>
+    </div>
+    <div class="modal-body">
+      <div id="form-wrap">
+        <div class="form-row">
+          <label class="form-label" for="f-name">First & Last Name</label>
+          <input class="form-input" id="f-name" type="text" placeholder="James Kowalski" autocomplete="name">
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="f-email">Email Address</label>
+          <input class="form-input" id="f-email" type="email" placeholder="james@company.com" autocomplete="email">
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="f-phone">Phone Number</label>
+          <input class="form-input" id="f-phone" type="tel" placeholder="+1 234 567 8900" autocomplete="tel">
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="f-request">Your Request</label>
+          <textarea class="form-input" id="f-request" placeholder="Briefly describe where your business is right now and what you'd like to change..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send My Request →</button>
+        <div class="form-note">We'll get back to you within 24 hours to confirm your call time.&nbsp; No spam, ever.</div>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="check">✦</div>
+        <h3>Request received.</h3>
+        <p>Thank you — Alexandr will review your request personally and reach out within 24 hours to schedule your call.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Alexandr<span>.</span>Morgan</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#pricing">Investment</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Book a Call</button>
+</nav>
+
+<!-- ① HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div>
+    <div class="eyebrow">Business Strategy Coach</div>
+    <h1>Your revenue<br>has a ceiling.<br><em>Let's break it.</em></h1>
+    <p class="hero-sub">I help founders of service businesses find the <strong>one thing</strong> holding their revenue back — and fix it. Most clients see a measurable shift within 30 days.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">Book a Free Strategy Call →</button>
+      <a href="#process" class="btn-ghost">See the process</a>
+    </div>
+    <div class="hero-proof-mini">
+      <div class="proof-avatars">
+        <span>JK</span><span>ML</span><span>RP</span><span>+</span>
+      </div>
+      <div class="proof-text">Joined by <strong>40+ founders</strong> from Europe and North America</div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">87%</div>
+        <div class="stat-sub">of clients hit their<br>90-day revenue goal</div>
+        <div class="stat-source">Based on 38 completed programmes</div>
+      </div>
+      <div>
+        <div class="stat-num">43%</div>
+        <div class="stat-sub">average revenue<br>increase in 90 days</div>
+        <div class="stat-source">Median across all clients</div>
+      </div>
+      <div>
+        <div class="stat-num">23</div>
+        <div class="stat-sub">days to first<br>measurable shift</div>
+        <div class="stat-source">Average across all clients</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO GRAPHIC -->
+  <div class="hero-graphic">
+    <svg viewBox="0 0 480 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Grid lines -->
+      <line x1="0" y1="100" x2="480" y2="100" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="0" y1="200" x2="480" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="0" y1="300" x2="480" y2="300" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="0" y1="400" x2="480" y2="400" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="80" y1="0" x2="80" y2="520" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="160" y1="0" x2="160" y2="520" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="240" y1="0" x2="240" y2="520" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="320" y1="0" x2="320" y2="520" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="400" y1="0" x2="400" y2="520" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+      <!-- Glow blob -->
+      <ellipse cx="280" cy="260" rx="180" ry="180" fill="rgba(201,169,110,0.04)"/>
+
+      <!-- Revenue curve — old flat trajectory (grey) -->
+      <path d="M40 420 C100 415 160 410 220 400 C280 390 340 385 440 380"
+            stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
+
+      <!-- Revenue curve — new growth trajectory (gold) -->
+      <path d="M40 420 C80 410 120 390 160 360 C200 325 240 270 290 210 C330 160 380 120 440 90"
+            stroke="#c9a96e" stroke-width="2" fill="none"/>
+
+      <!-- Glow under gold curve -->
+      <path d="M40 420 C80 410 120 390 160 360 C200 325 240 270 290 210 C330 160 380 120 440 90"
+            stroke="rgba(201,169,110,0.15)" stroke-width="12" fill="none"/>
+
+      <!-- Inflection point — circle -->
+      <circle cx="200" cy="345" r="6" fill="#c9a96e"/>
+      <circle cx="200" cy="345" r="12" fill="rgba(201,169,110,0.15)"/>
+      <circle cx="200" cy="345" r="20" fill="rgba(201,169,110,0.06)"/>
+
+      <!-- Inflection label -->
+      <rect x="214" y="322" width="130" height="36" rx="2" fill="rgba(20,20,20,0.95)" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
+      <text x="224" y="336" font-family="DM Sans, sans-serif" font-size="9" fill="#c9a96e" letter-spacing="1" text-anchor="start">THE TURNING POINT</text>
+      <text x="224" y="350" font-family="DM Sans, sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="start">Day 23 on average</text>
+
+      <!-- Axes -->
+      <line x1="40" y1="60" x2="40" y2="450" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <line x1="40" y1="450" x2="450" y2="450" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+      <!-- Y-axis label -->
+      <text x="28" y="260" font-family="DM Sans, sans-serif" font-size="9" fill="rgba(255,255,255,0.25)" text-anchor="middle" transform="rotate(-90,28,260)">REVENUE</text>
+      <!-- X-axis label -->
+      <text x="245" y="472" font-family="DM Sans, sans-serif" font-size="9" fill="rgba(255,255,255,0.25)" text-anchor="middle">TIME  →  90 DAYS</text>
+
+      <!-- Tick marks Y -->
+      <line x1="36" y1="380" x2="44" y2="380" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <line x1="36" y1="310" x2="44" y2="310" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <line x1="36" y1="210" x2="44" y2="210" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <line x1="36" y1="120" x2="44" y2="120" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+      <!-- End label on gold curve -->
+      <circle cx="440" cy="90" r="4" fill="#c9a96e"/>
+      <rect x="348" y="64" width="86" height="22" rx="2" fill="rgba(201,169,110,0.12)" stroke="rgba(201,169,110,0.25)" stroke-width="1"/>
+      <text x="391" y="79" font-family="DM Sans, sans-serif" font-size="9" fill="#c9a96e" text-anchor="middle">+43% avg growth</text>
+
+      <!-- Bracket top-right decoration -->
+      <line x1="420" y1="20" x2="460" y2="20" stroke="rgba(201,169,110,0.4)" stroke-width="1"/>
+      <line x1="460" y1="20" x2="460" y2="60" stroke="rgba(201,169,110,0.4)" stroke-width="1"/>
+      <!-- Bracket bottom-left -->
+      <line x1="20" y1="460" x2="20" y2="500" stroke="rgba(201,169,110,0.4)" stroke-width="1"/>
+      <line x1="20" y1="500" x2="60" y2="500" stroke="rgba(201,169,110,0.4)" stroke-width="1"/>
+
+      <!-- Small floating cards -->
+      <rect x="300" y="270" width="150" height="50" rx="2" fill="rgba(20,20,20,0.9)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <text x="314" y="289" font-family="DM Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.35)" letter-spacing="1">WITHOUT COACHING</text>
+      <text x="314" y="307" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.4)" font-style="italic">Same ceiling, again.</text>
+
+      <rect x="58" y="130" width="150" height="50" rx="2" fill="rgba(20,20,20,0.9)" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+      <text x="72" y="149" font-family="DM Sans, sans-serif" font-size="8" fill="#c9a96e" letter-spacing="1">WITH COACHING</text>
+      <text x="72" y="167" font-family="Georgia, serif" font-size="11" fill="rgba(237,233,227,0.7)" font-style="italic">The ceiling is gone.</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ② PROBLEM -->
+<section class="problem" id="problem">
+  <div class="problem-inner">
+    <div class="section-label rv">The problem</div>
+    <h2 class="rv d1">You know something<br>is <em>off.</em></h2>
+    <p class="problem-lead rv d2">It's not a lack of effort. You're already working hard. The problem is somewhere in the structure — and when you're inside it, you can't see it clearly.</p>
+    <p class="problem-bridge rv d2">Each of these has a name. And a fix.</p>
+    <div class="p-grid">
+      <div class="p-card rv">
+        <div class="p-num">01</div>
+        <h3>The treadmill</h3>
+        <p>You end every week feeling productive. The revenue chart tells a different story. You've been meaning to raise your prices for six months. You still haven't.</p>
+      </div>
+      <div class="p-card rv d1">
+        <div class="p-num">02</div>
+        <h3>The decision you keep avoiding</h3>
+        <p>You've been sitting on the same strategic choice for months. You keep gathering more information. Deep down you already know what you need to do — you just haven't done it.</p>
+      </div>
+      <div class="p-card rv d2">
+        <div class="p-num">03</div>
+        <h3>The same walls</h3>
+        <p>You've hit this ceiling before. Different year, same patterns. You can't see your own blind spots — not because you're not smart, but because you're too close to the problem.</p>
+      </div>
+      <div class="p-card rv d3">
+        <div class="p-num">04</div>
+        <h3>The cost of standing still</h3>
+        <p>Every month at the same revenue level is expensive — in money you're not making, and in options that quietly close. Staying stuck isn't safe. It just feels that way.</p>
+      </div>
+    </div>
+    <div class="problem-after rv">
+      <p>"Every one of these is solvable. Usually faster than you think — once you can actually see what's happening."</p>
+      <button class="btn-primary" onclick="openModal()">Book a Free Call →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ③ ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-photos rv">
+      <div class="about-img-main">
+        <div class="bracket-tl"></div>
+        <div class="bracket-br-deco"></div>
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=740&q=80&auto=format&fit=crop&crop=top" alt="Alexandr Morgan, Business Strategy Coach">
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label rv">About Alexandr</div>
+      <h2 class="rv d1">Why work<br>with <em>me</em></h2>
+      <p class="intro rv d2">I've been in the room when founders made the decisions that changed everything. I know what separates the ones who broke through — and I can show you the same patterns in your own business.</p>
+      <p class="rv">For 8 years I worked inside companies helping leaders diagnose what was actually holding them back. Not the surface-level story they told themselves — the real structure underneath. I've seen the same patterns repeat across industries, business sizes, and founder personalities.</p>
+      <p class="rv d1">I don't do motivation. I don't do accountability without clarity. I do the hard diagnostic work first — so that everything you implement after actually moves the needle.</p>
+      <p class="rv d2">If you want someone to cheer you on, I'm not your person. If you want to finally understand what's actually happening in your business — and what to do about it — let's talk.</p>
+      <div class="about-tags rv d2">
+        <span class="tag">Revenue Diagnostics</span>
+        <span class="tag">Offer Design</span>
+        <span class="tag">Pricing Strategy</span>
+        <span class="tag">Sales Systems</span>
+        <span class="tag">Decision Frameworks</span>
+        <span class="tag">Growth Architecture</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ PROCESS -->
+<section class="process" id="process">
+  <div class="section-label rv">The process</div>
+  <div class="process-grid">
+    <div>
+      <h2 class="rv d1">Three phases.<br>One <em>outcome.</em></h2>
+      <p class="process-lead rv d2">You know exactly what to work on — and you're doing it. No more second-guessing, no more spinning.</p>
+      <div class="step rv">
+        <div class="step-n">01</div>
+        <div>
+          <h3>Diagnose</h3>
+          <p>We map your business from the inside — revenue structure, decision patterns, where you're leaking time and money. Most clients say the first session reframes everything. You leave knowing exactly what the real problem is — not the symptom you came in with.</p>
+        </div>
+      </div>
+      <div class="step rv d1">
+        <div class="step-n">02</div>
+        <div>
+          <h3>Prioritize</h3>
+          <p>We build your 90-day focus map: the three moves that create 80% of your results. Everything else — every shiny object, every "should" — goes on a parking list. You stop doing a lot of things. You start doing the right ones.</p>
+        </div>
+      </div>
+      <div class="step rv d2">
+        <div class="step-n">03</div>
+        <div>
+          <h3>Execute with accountability</h3>
+          <p>Weekly sessions to review, adjust, and keep moving. Async support between calls when decisions can't wait. You're never alone with a hard call — and you're never allowed to drift back to old patterns.</p>
+        </div>
+      </div>
+    </div>
+    <div class="process-card rv d1">
+      <div class="pc-head">
+        <div class="pc-label">Programme details</div>
+        <div class="pc-row"><span class="pc-k">Duration</span><span class="pc-v">90 days</span></div>
+        <div class="pc-row"><span class="pc-k">Sessions</span><span class="pc-v">Weekly · 60 min each</span></div>
+        <div class="pc-row"><span class="pc-k">Support</span><span class="pc-v">Async between sessions</span></div>
+        <div class="pc-row"><span class="pc-k">Max clients</span><span class="pc-v">4 at a time</span></div>
+        <div class="pc-row"><span class="pc-k">Next start</span><span class="pc-v">July 2026</span></div>
+      </div>
+      <div class="pc-alert">
+        <div class="pc-dot"></div>
+        <div class="pc-alert-text"><strong>2 spots remaining</strong> for the July cohort</div>
+      </div>
+      <div class="pc-cta">
+        <button onclick="openModal()">Reserve Your Spot →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ BEFORE / AFTER -->
+<section class="ba">
+  <div class="ba-inner">
+    <div class="section-label rv">The transformation</div>
+    <h2 class="rv d1">What actually<br><em>changes.</em></h2>
+    <br><br>
+    <div class="ba-grid rv d2">
+      <div class="ba-col before">
+        <div class="ba-label">Where you are now</div>
+        <div class="ba-item"><span class="ba-icon-b">–</span><span>Working hard, but revenue feels stuck or random</span></div>
+        <div class="ba-item"><span class="ba-icon-b">–</span><span>Avoiding the one decision you know you need to make</span></div>
+        <div class="ba-item"><span class="ba-icon-b">–</span><span>Too many priorities — so nothing actually moves</span></div>
+        <div class="ba-item"><span class="ba-icon-b">–</span><span>Undercharging because you're not sure the market will pay more</span></div>
+        <div class="ba-item"><span class="ba-icon-b">–</span><span>Ending every week tired, not sure what you actually moved forward</span></div>
+      </div>
+      <div class="ba-divider"><div class="ba-arrow">→</div></div>
+      <div class="ba-col after">
+        <div class="ba-label">After 90 days</div>
+        <div class="ba-item"><span class="ba-icon-a">✦</span><span>You know which 3 levers grow your revenue — and work only those</span></div>
+        <div class="ba-item"><span class="ba-icon-a">✦</span><span>The decision is made. You've moved on.</span></div>
+        <div class="ba-item"><span class="ba-icon-a">✦</span><span>One clear priority. Measurable weekly progress.</span></div>
+        <div class="ba-item"><span class="ba-icon-a">✦</span><span>Your pricing reflects the value you actually deliver</span></div>
+        <div class="ba-item"><span class="ba-icon-a">✦</span><span>You know what you did, why it mattered, and what's next</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ PULLQUOTE -->
+<div class="pullquote">
+  <p class="pq-text rv">"The most valuable thing isn't the answers. It's finally asking <em>the right questions</em> — about your own business."</p>
+  <div class="pq-attr rv d1">— Alexandr Morgan</div>
+</div>
+
+<!-- ⑦ TESTIMONIALS -->
+<section style="background:var(--bg2);border-top:1px solid var(--border)" id="results">
+  <div class="section-label rv">What clients say</div>
+  <h2 class="rv d1">Real businesses.<br><em>Real shifts.</em></h2>
+  <br><br>
+  <div class="t-grid rv d2">
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"In 6 weeks I had more clarity about my business than in the previous 2 years. We found the one constraint I'd been walking around for months — and removed it. Revenue went up 38% in 90 days."</p>
+      <div class="t-name">James K.</div>
+      <div class="t-role">Founder, B2B SaaS · UK</div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"I came in overwhelmed with options. I left the first call with exactly one thing to focus on. That felt uncomfortable at first. Three months later, it was the best decision I made this year."</p>
+      <div class="t-name">Marta L.</div>
+      <div class="t-role">Independent Consultant · Germany</div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★<span style="opacity:.25">★</span></div>
+      <p class="t-quote">"Alexandr is not for everyone. He's direct, pushes hard, and won't let you hide behind complexity. If you're ready for that — there's no better investment I've found for a stuck business."</p>
+      <div class="t-name">Rafael P.</div>
+      <div class="t-role">Agency Owner · Spain</div>
+    </div>
+  </div>
+  <div class="t-strip rv">
+    <p>Ready to be the next <strong>success story?</strong></p>
+    <button class="btn-primary" onclick="openModal()">Book My Free Call →</button>
+  </div>
+</section>
+
+<!-- ⑧ PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label rv">Investment</div>
+  <h2 class="rv d1">Two ways to<br>work <em>together.</em></h2>
+  <p class="pricing-intro rv d2">Both include everything you need. No upsells. No "premium add-ons." Just the work.</p>
+  <div class="price-roi rv">
+    <strong>Think about it this way:</strong> if working together helps you find one revenue leak worth $2,000/month — the programme pays for itself in under 3 months. Most clients find several.
+  </div>
+  <div class="price-starter rv">
+    <div>
+      <div class="price-starter-name">Intensive Sprint</div>
+      <div class="price-starter-sub">For founders who need clarity fast — without the full commitment</div>
+    </div>
+    <div>
+      <div class="price-amount-sm">$2,400</div>
+      <div class="price-period">One-time · 30-day sprint</div>
+      <div class="price-feats-sm" style="margin-top:16px">
+        <div class="pfi">4 weekly 60-min strategy sessions</div>
+        <div class="pfi">90-day focus map after session one</div>
+        <div class="pfi">Async support between sessions</div>
+        <div class="pfi">All session recordings + written summaries</div>
+      </div>
+    </div>
+    <div>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="openModal()">Apply for Sprint →</button>
+    </div>
+  </div>
+  <div class="price-featured rv">
+    <div class="pf-badge">Most impactful</div>
+    <div class="pf-inner">
+      <div>
+        <div style="font-family:var(--serif);font-size:22px">90-Day Partnership</div>
+        <div class="price-amount-lg">$5,500</div>
+        <div class="price-period">One-time · full programme</div>
+        <div class="pf-feats">
+          <div class="pfi">12 weekly 60-min strategy sessions</div>
+          <div class="pfi">Deep-dive diagnostic in week one</div>
+          <div class="pfi">Unlimited async support throughout</div>
+          <div class="pfi">All recordings + written summaries</div>
+          <div class="pfi">30-day follow-up after programme ends</div>
+        </div>
+        <div class="pf-roi">Payment plans available. If you need to spread it over 3 months, just ask — we'll work it out before you commit.</div>
+      </div>
+      <div class="pf-right">
+        <h3>The full transformation — not just a starting point</h3>
+        <p>Three months is long enough to see real results, short enough to stay focused. This is the programme that produces the case studies.</p>
+        <p style="color:var(--accent);font-size:13px;margin-bottom:24px">Average ROI across 90-Day clients: 3.4× investment within 6 months</p>
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="openModal()">Apply for Partnership →</button>
+        <div class="pf-guarantee">Not sure yet? Start with a free strategy call.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑨ FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-grid">
+    <div>
+      <div class="section-label rv">FAQ</div>
+      <h2 class="rv d1">Honest answers<br>to real <em>questions.</em></h2>
+      <p class="faq-lead rv d2">Still on the fence? These are the questions people ask most — with no softening.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item rv">
+        <button class="faq-q" onclick="toggleFaq(this)">What will I actually get from the free call?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Thirty minutes of focused conversation about your business. Alexandr will ask questions you probably haven't asked yourself recently. By the end, you'll have a clear name for your biggest current bottleneck — and one specific action to take this week. No pitch until you ask directly.</div>
+      </div>
+      <div class="faq-item rv d1">
+        <button class="faq-q" onclick="toggleFaq(this)">How much time do I need to commit each week?<span class="faq-icon">+</span></button>
+        <div class="faq-a">One 60-minute call, plus 2–3 hours of implementation between sessions. This is not a passive programme — the results come from the work you do between calls, not during them. If you don't have that time right now, this isn't the right moment.</div>
+      </div>
+      <div class="faq-item rv d2">
+        <button class="faq-q" onclick="toggleFaq(this)">What if I don't see results?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Results depend on your implementation. What Alexandr can promise is complete clarity on what to do and why. If after 30 days you don't feel the programme is working, you'll have an honest conversation about whether to continue. He's never had a client ask to stop — but the option is always there.</div>
+      </div>
+      <div class="faq-item rv">
+        <button class="faq-q" onclick="toggleFaq(this)">Who is this NOT for?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Pre-revenue businesses. People looking for motivation or cheerleading. Founders who want someone to validate decisions they've already made. If you're not ready to hear hard truths about how your business is structured — you'll both waste each other's time.</div>
+      </div>
+      <div class="faq-item rv d1">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I pay in instalments?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Yes, for the 90-Day Partnership. A 3-month split is available — mention it in your request form and it'll be sorted before you commit. The Sprint is single-payment only.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑩ CTA FINAL -->
+<section class="cta-final" id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-eyebrow rv">Book a free strategy call</div>
+  <h2 class="rv d1">30 minutes.<br><em>Real clarity.</em><br>No pitch.</h2>
+  <p class="sub rv d2">This is what you'll get from the call — regardless of whether we work together after.</p>
+  <div class="cta-call-value rv d2">
+    <div class="ccv-label">What you'll leave with</div>
+    <div class="ccv-item">A clear name for your biggest current bottleneck</div>
+    <div class="ccv-item">One specific action to take this week</div>
+    <div class="ccv-item">An honest read on whether working together makes sense</div>
+  </div>
+  <button class="btn-primary rv" style="font-size:14px;padding:20px 52px" onclick="openModal()">Book My Free Call →</button>
+  <p class="cta-guarantee rv">No commitment required &nbsp;·&nbsp; 30 minutes &nbsp;·&nbsp; 2 spots remaining for July</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">Alexandr<span>.</span>Morgan</a>
+  <div>© 2026 Alexandr Morgan Coaching. All rights reserved.</div>
+  <div><a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a></div>
+</footer>
+
+<script>
+// Scroll reveal
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// FAQ
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+// Modal
+function openModal(){
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModalOutside(e){
+  if(e.target===document.getElementById('modal'))closeModal();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// Form submit
+function submitForm(){
+  const name=document.getElementById('f-name').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  if(!name){alert('Please enter your name.');return}
+  if(!email||!email.includes('@')){alert('Please enter a valid email.');return}
+  if(!phone){alert('Please enter your phone number.');return}
+  document.getElementById('form-wrap').style.display='none';
+  document.getElementById('form-success').style.display='block';
+  setTimeout(closeModal, 4000);
+}
+</script>
+</body>
+</html>
